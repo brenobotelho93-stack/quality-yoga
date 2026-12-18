@@ -5,6 +5,7 @@ import { PLANS, type PlanId } from "@/config/plans";
 import type { CheckoutRequest, PayMethod, PixData } from "@/lib/checkout-types";
 import { nextAttempt, randomAttemptId, type Attempt, type AttemptOutcome } from "@/lib/client/attempt";
 import { postCheckout } from "@/lib/client/checkout-api";
+import { funnel } from "@/lib/client/funnel";
 import { track } from "@/lib/client/tracking";
 import { useOrderPoll } from "@/lib/client/useOrderPoll";
 import { formatBRL } from "@/lib/format";
@@ -67,11 +68,27 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
   const attempt = useRef<Attempt | null>(null);
   const lastOutcome = useRef<AttemptOutcome>("none");
 
+  // Rastreio do funil. checkout_open só na montagem (o efeito abaixo roda de novo quando onClose/preço mudam; StrictMode também).
+  const openSent = useRef(false);
+  useEffect(() => {
+    if (openSent.current) return;
+    openSent.current = true;
+    funnel("yoga_checkout_open", { plan, value_cents: p.priceCents });
+  }, [plan, p.priceCents]);
+  // Fechar (X ou Esc) registra em que etapa estava; o efeito do Esc lê esta ref para não depender de step.
+  const closeRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    closeRef.current = () => {
+      funnel("yoga_checkout_close", { plan, step });
+      onClose();
+    };
+  });
+
   useEffect(() => {
     track("InitiateCheckout", { plan, value: p.priceCents / 100 });
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     window.addEventListener("keydown", esc);
     return () => {
       document.body.style.overflow = prev;
@@ -104,6 +121,11 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
     },
     onDeadline: () => setMessage("Ainda não vimos o pagamento. Se você já pagou, o acesso chega no seu e-mail em instantes."),
   });
+
+  function selectMethod(m: PayMethod) {
+    if (m !== method) funnel("yoga_method_select", { plan, method: m });
+    setMethod(m);
+  }
 
   function validateData(): Errors {
     const e: Errors = {};
@@ -139,6 +161,7 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
       setMessage(null);
       setStep("pay");
       track("AddPaymentInfo", { plan });
+      funnel("yoga_checkout_data_ok", { plan });
     }
   }
 
@@ -151,6 +174,7 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
     setBusy(true);
     setMessage(null);
     const inst = method === "pix" ? 1 : installments;
+    funnel("yoga_pay_submit", { plan, method, installments: inst });
     const fp = `${plan}|${method}|${inst}`;
     // Mesmo id só quando o resultado anterior é desconhecido (rede/5xx): evita cobrar duas vezes.
     attempt.current = nextAttempt(attempt.current, fp, lastOutcome.current, randomAttemptId);
@@ -165,6 +189,7 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
     };
     const res = await postCheckout(body);
     setBusy(false);
+    funnel("yoga_pay_result", { plan, method, ok: res.ok, status: res.ok ? 200 : res.status });
     if (res.ok) {
       lastOutcome.current = "none";
       const d = res.data;
@@ -198,6 +223,7 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
     try {
       await navigator.clipboard.writeText(pix.payload);
       setCopied(true);
+      funnel("yoga_pix_copy", { plan });
       setTimeout(() => setCopied(false), 2500);
     } catch {
       // o texto está visível para copiar à mão
@@ -207,9 +233,9 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
   const brand = cardBrand(number);
 
   return (
-    <div className="qy-overlay" role="dialog" aria-modal="true" aria-label={`Pagamento do ${p.name}`}>
+    <div className="qy-overlay" data-clarity-mask="true" role="dialog" aria-modal="true" aria-label={`Pagamento do ${p.name}`}>
       <div className="qy-sheet">
-        <button className="qy-close" type="button" onClick={onClose} aria-label="Fechar">
+        <button className="qy-close" type="button" onClick={() => closeRef.current()} aria-label="Fechar">
           ×
         </button>
         <p className="qy-kicker">Desafio Quality Yoga</p>
@@ -233,8 +259,8 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
         {step === "pay" && (
           <form onSubmit={submit} noValidate>
             <div className="qy-tabs" role="tablist">
-              <button type="button" role="tab" aria-selected={method === "pix"} className={method === "pix" ? "on" : ""} onClick={() => setMethod("pix")}>Pix</button>
-              <button type="button" role="tab" aria-selected={method === "card"} className={method === "card" ? "on" : ""} onClick={() => setMethod("card")}>Cartão</button>
+              <button type="button" role="tab" aria-selected={method === "pix"} className={method === "pix" ? "on" : ""} onClick={() => selectMethod("pix")}>Pix</button>
+              <button type="button" role="tab" aria-selected={method === "card"} className={method === "card" ? "on" : ""} onClick={() => selectMethod("card")}>Cartão</button>
             </div>
             {method === "pix" ? (
               <p className="qy-note">Você paga pelo app do seu banco e o acesso é liberado na hora.</p>

@@ -1,4 +1,5 @@
 import CheckoutHost from "@/components/CheckoutHost";
+import LandingTracker from "@/components/LandingTracker";
 import { LANDING_HTML } from "@/lib/landing-html";
 
 // A página de vendas é o HTML original (lib/landing-html.ts, gerado do index.html): idêntica ao design aprovado.
@@ -8,6 +9,7 @@ export default function Home() {
     <>
       <div dangerouslySetInnerHTML={{ __html: LANDING_HTML }} />
       <CheckoutHost />
+      <LandingTracker />
     </>
   );
 }

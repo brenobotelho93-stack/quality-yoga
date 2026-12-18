@@ -64,7 +64,7 @@ export async function markPaid(orderId: string, deps: Deps = {}): Promise<{ acce
   await repo.log({ step: "paid", order_id: won.id, attempt_id: won.attempt_id, method: won.method, detail: { total_cents: won.total_cents, plan: won.plan } });
 
   const firstName = won.customer.name.trim().split(/\s+/)[0] || "";
-  const planName = won.plan && isPlanId(won.plan) ? PLANS[won.plan].name : "Desafio";
+  const planName = won.plan && isPlanId(won.plan) ? PLANS[won.plan].name : "Acesso";
   const mail = await (deps.email ?? sendAccessEmail)({ to: won.customer.email, firstName, planName, accessUrl });
   if (mail.ok) await repo.update(won.id, { email_sent_at: new Date().toISOString() });
   await repo.log({ step: "email", ok: mail.ok, order_id: won.id, detail: mail.ok ? null : { reason: mail.reason } });

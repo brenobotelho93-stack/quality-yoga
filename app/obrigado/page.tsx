@@ -3,8 +3,10 @@ import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import ObrigadoPoll from "@/components/ObrigadoPoll";
 import PurchasePixel from "@/components/PurchasePixel";
+import PurchaseTracker from "@/components/PurchaseTracker";
 import { isPlanId, PLANS } from "@/config/plans";
 import { verifyAccessToken } from "@/lib/server/access-token";
+import { ebookPath } from "@/lib/server/ebook";
 import { contentUrlOf } from "@/lib/server/fulfillment";
 import { orderRepo } from "@/lib/server/orders";
 import { ATTEMPT_COOKIE } from "@/lib/server/request";
@@ -35,10 +37,11 @@ export default async function Obrigado({ searchParams }: Props) {
 
   const firstName = order.customer.name.trim().split(/\s+/)[0] ?? "";
   const plan = order.plan && isPlanId(order.plan) ? PLANS[order.plan] : null;
-  const url = order.status === "paid" ? contentUrlOf(order) : null;
+  // Sem link externo configurado, o e-book sai pela rota protegida (mesma prova de posse desta página).
+  const url = order.status === "paid" ? (contentUrlOf(order) ?? ebookPath(order.id, byToken ? token : undefined)) : null;
 
   return (
-    <main style={{ minHeight: "100dvh", background: "#FFF8F0", fontFamily: "'Nunito Sans', system-ui, sans-serif", color: "#3A1830" }}>
+    <main data-clarity-mask="true" style={{ minHeight: "100dvh", background: "#FFF8F0", fontFamily: "'Nunito Sans', system-ui, sans-serif", color: "#3A1830" }}>
       <div style={{ maxWidth: 520, margin: "0 auto", padding: "48px 22px" }}>
         <p className="qy-kicker">Desafio Quality Yoga</p>
         {order.status === "pending" ? (
@@ -49,13 +52,14 @@ export default async function Obrigado({ searchParams }: Props) {
         ) : (
           <>
             <PurchasePixel orderId={order.id} value={order.total_cents / 100} plan={order.plan ?? null} />
+            <PurchaseTracker orderId={order.id} plan={order.plan ?? undefined} />
             <h1 className="qy-title">Pagamento confirmado{firstName ? `, ${firstName}` : ""}!</h1>
             <p style={{ fontSize: 18, lineHeight: "27px" }}>
               Seu {plan?.name ?? "acesso"} está liberado. Também enviamos o link para <strong>{order.customer.email}</strong>.
             </p>
             {url ? (
               <a className="qy-btn" style={{ textDecoration: "none", marginTop: 18 }} href={url} rel="noopener noreferrer">
-                Acessar o desafio agora
+                Baixar o e-book agora
               </a>
             ) : (
               <p className="qy-msg">O seu link de acesso está sendo preparado e chega no e-mail acima. Se não receber em algumas horas, responda o e-mail de confirmação.</p>

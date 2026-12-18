@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "./landing.css";
 import "./checkout.css";
+import Clarity from "@/components/Clarity";
 import MetaPixel from "@/components/MetaPixel";
 
 export const metadata: Metadata = {
-  title: "Desafio Quality Yoga",
+  title: "Desafio Quality Yoga: 21 dias de yoga em casa",
   description: "E-book ilustrado com 21 dias de yoga em casa para mulheres de 40+: aulas de 10 minutos, no tapete ou na cadeira.",
 };
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <MetaPixel />
+        <Clarity />
       </body>
     </html>
   );

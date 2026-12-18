@@ -1,0 +1,35 @@
+# Push na main: testa, confere o build e avisa o Easypanel, que builda a main e publica.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://swsakzwztwsvevnsfspv.supabase.co
+          NEXT_PUBLIC_SITE_URL: https://qualityyoga.vynehub.com
+      - name: Avisa o Easypanel
+        env:
+          DEPLOY_URL: ${{ secrets.EASYPANEL_DEPLOY_URL }}
+        run: |
+          test -n "$DEPLOY_URL" || { echo "Falta o secret EASYPANEL_DEPLOY_URL"; exit 1; }
+          curl -fsS -m 60 -X POST "$DEPLOY_URL" -o /dev/null
