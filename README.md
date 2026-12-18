@@ -3,7 +3,7 @@
 Página de vendas + checkout Asaas (Pix e cartão em até 3x) em Next.js 16. Produção: https://qualityyoga.vynehub.com (Easypanel).
 
 ## Como funciona
-- `/`: a página de vendas (HTML original em `lib/landing-html.ts`, estilos em `app/landing.css`). Os botões "Quero o Plano Essencial" e "Sim! Quero o acesso completo" têm `data-plan` e abrem o checkout (`components/Checkout.tsx`).
+- `/`: a página de vendas (`components/Landing.tsx`, estilos em `app/landing.css`). O botão "Comprar por R$ 27,90" da oferta tem `data-plan` e abre o checkout (`components/Checkout.tsx`).
 - Planos e preços ficam no servidor (`config/plans.ts`): essencial R$ 27,90, completo R$ 47,90. O navegador nunca manda preço.
 - `POST /api/checkout` cria o pedido (tabela `orders`, `produto = 'quality-yoga'`) e a cobrança no Asaas (descrição "Quality Yoga: ...", `externalReference` = id do pedido).
 - `GET /api/orders/[id]`: status do pedido, só para o navegador que o criou (cookie `qy_a`). O link de acesso só sai com o pedido pago.

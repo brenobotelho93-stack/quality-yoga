@@ -14,7 +14,7 @@
 .qy-field input[aria-invalid=true]{border-color:#C2451F}
 .qy-field small{color:#B33A16;font-size:14px;font-weight:700}
 .qy-row{display:flex;gap:12px}
-.qy-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:6px;border:0;border-radius:999px;background:#7B2150;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.qy-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:6px;border:0;border-radius:999px;background:#C2451F;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
 .qy-btn:disabled{opacity:.6;cursor:default}
 .qy-btn:focus-visible,.qy-link:focus-visible,.qy-tabs button:focus-visible{outline:3px solid #F2B33D;outline-offset:3px}
 .qy-link{display:block;margin:14px auto 0;border:0;background:none;color:#7B2150;font:inherit;font-size:15px;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}

@@ -1,13 +1,13 @@
 import CheckoutHost from "@/components/CheckoutHost";
+import Landing from "@/components/Landing";
 import LandingTracker from "@/components/LandingTracker";
-import { LANDING_HTML } from "@/lib/landing-html";
 
-// A página de vendas é o HTML original (lib/landing-html.ts, gerado do index.html): idêntica ao design aprovado.
+// A página de vendas fica em components/Landing.tsx e app/landing.css.
 // Os botões com data-plan abrem o checkout; sem JavaScript eles continuam levando a #planos.
 export default function Home() {
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: LANDING_HTML }} />
+      <Landing />
       <CheckoutHost />
       <LandingTracker />
     </>
