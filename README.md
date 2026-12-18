@@ -30,3 +30,21 @@ Mesmo Supabase do Farol e do Jejum. Antes de vender, rode `supabase/migrations/0
 
 ## Webhook do Asaas
 No painel do Asaas, crie um webhook para `https://qualityyoga.vynehub.com/api/webhooks/asaas`, eventos de cobrança (PAYMENT_*), com o token de autenticação igual a `ASAAS_WEBHOOK_TOKEN`. A conta é compartilhada: os webhooks do Farol e do Jejum continuam ativos e cada site ignora pedidos dos outros.
+
+## Funil de visita e checkout (`funnel_events`)
+O site grava o funil em `funnel_events` (tabela do Farol, só `insert`; nunca em `sessions`, `checkout_leads`, `checkout_logs`, `leads` ou `answers`). Todo evento leva `props.produto = 'quality-yoga'` (posto pelo servidor) e nome com prefixo `yoga_`. Cliente: `lib/client/funnel.ts`; rota: `POST /api/events` (lista fechada de nomes e chaves em `lib/events.ts`; chave desconhecida é rejeitada). Sem nome, e-mail, telefone, CPF, CEP, cartão, Pix nem IP.
+
+Eventos: `yoga_page_view` (UTMs, referrer, device, in_app), `yoga_cta_click` (position, label), `yoga_plans_view`, `yoga_checkout_open` (plan, value_cents), `yoga_checkout_data_ok`, `yoga_method_select` (method), `yoga_pay_submit` (method, installments), `yoga_pay_result` (ok, status), `yoga_pix_copy`, `yoga_checkout_close` (step), `yoga_purchase_view` (uma vez por pedido).
+
+Funil por sessão (últimos 7 dias):
+```sql
+select count(distinct session_id) filter (where name = 'yoga_page_view')     as visitas,
+       count(distinct session_id) filter (where name = 'yoga_cta_click')     as cliques,
+       count(distinct session_id) filter (where name = 'yoga_plans_view')    as viram_planos,
+       count(distinct session_id) filter (where name = 'yoga_checkout_open') as abriram_checkout,
+       count(distinct session_id) filter (where name = 'yoga_checkout_data_ok') as dados_ok,
+       count(distinct session_id) filter (where name = 'yoga_pay_submit')    as pagar,
+       count(distinct session_id) filter (where name = 'yoga_purchase_view') as compras
+from funnel_events
+where props->>'produto' = 'quality-yoga' and created_at > now() - interval '7 days';
+```

@@ -3,4 +3,6 @@ export const site = {
   name: "Quality Yoga: Os 5 Movimentos-Base",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "",
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "",
+  // Meta Pixel (ID público, não é segredo). Pode ser trocado por NEXT_PUBLIC_META_PIXEL_ID no build.
+  metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || "2316206902244226",
 };
