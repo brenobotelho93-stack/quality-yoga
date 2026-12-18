@@ -1,4 +1,4 @@
-// Planos e preços do Desafio Quality Yoga. Centavos inteiros. O servidor recalcula tudo a partir daqui:
+// Planos e preços do Os 5 Movimentos-Base (Quality Yoga). Centavos inteiros. O servidor recalcula tudo a partir daqui:
 // o navegador nunca manda preço.
 export type PlanId = "essencial" | "completo";
 

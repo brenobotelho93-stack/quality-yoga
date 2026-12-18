@@ -210,7 +210,7 @@ export async function handleCheckout(req: NextRequest, d: CheckoutDeps = {}): Pr
     payment = await (d.pay ?? createPayment)({
       customerId,
       orderId: order.id,
-      description: `${ORDER_DESCRIPTION_PREFIX}: Desafio Quality Yoga, ${plan.name}`,
+      description: `${ORDER_DESCRIPTION_PREFIX}: Os 5 Movimentos-Base, ${plan.name}`,
       method: b.method,
       installments: q.installments as 1 | 2 | 3,
       totalCents: q.totalCents,

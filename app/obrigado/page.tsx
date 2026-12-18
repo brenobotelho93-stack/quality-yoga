@@ -9,7 +9,7 @@ import { orderRepo } from "@/lib/server/orders";
 import { ATTEMPT_COOKIE } from "@/lib/server/request";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Pagamento confirmado | Desafio Quality Yoga", robots: { index: false, follow: false }, referrer: "no-referrer" };
+export const metadata: Metadata = { title: "Pagamento confirmado | Os 5 Movimentos-Base", robots: { index: false, follow: false }, referrer: "no-referrer" };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type Props = { searchParams: Promise<{ o?: string | string[]; t?: string | string[] }> };
@@ -39,7 +39,7 @@ export default async function Obrigado({ searchParams }: Props) {
   return (
     <main style={{ minHeight: "100dvh", background: "#FFF8F0", fontFamily: "'Nunito Sans', system-ui, sans-serif", color: "#3A1830" }}>
       <div style={{ maxWidth: 520, margin: "0 auto", padding: "48px 22px" }}>
-        <p className="qy-kicker">Desafio Quality Yoga</p>
+        <p className="qy-kicker">Os 5 Movimentos-Base</p>
         {order.status === "pending" ? (
           <>
             <h1 className="qy-title">Quase lá{firstName ? `, ${firstName}` : ""}</h1>
@@ -53,7 +53,7 @@ export default async function Obrigado({ searchParams }: Props) {
             </p>
             {url ? (
               <a className="qy-btn" style={{ textDecoration: "none", marginTop: 18 }} href={url} rel="noopener noreferrer">
-                Acessar o desafio agora
+                Acessar os 5 Movimentos-Base agora
               </a>
             ) : (
               <p className="qy-msg">O seu link de acesso está sendo preparado e chega no e-mail acima. Se não receber em algumas horas, responda o e-mail de confirmação.</p>

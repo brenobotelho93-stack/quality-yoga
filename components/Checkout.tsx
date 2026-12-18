@@ -212,7 +212,7 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
         <button className="qy-close" type="button" onClick={onClose} aria-label="Fechar">
           ×
         </button>
-        <p className="qy-kicker">Desafio Quality Yoga</p>
+        <p className="qy-kicker">Os 5 Movimentos-Base</p>
         <h2 className="qy-title">{p.name}</h2>
         <p className="qy-price">
           {formatBRL(p.priceCents)} <span>pagamento único · acesso imediato</span>

@@ -1,4 +1,4 @@
-# Desafio Quality Yoga
+# Quality Yoga: Os 5 Movimentos-Base
 
 Página de vendas + checkout Asaas (Pix e cartão em até 3x) em Next.js 16. Produção: https://qualityyoga.vynehub.com (Easypanel).
 

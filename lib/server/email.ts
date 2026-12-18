@@ -14,7 +14,7 @@ export type AccessEmail = { to: string; firstName: string; planName: string; acc
 
 export function accessEmailSubject(firstName: string): string {
   const name = displayName(firstName);
-  return name ? `${name}, seu acesso ao Desafio Quality Yoga está liberado` : "Seu acesso ao Desafio Quality Yoga está liberado";
+  return name ? `${name}, seu acesso aos 5 Movimentos-Base está liberado` : "Seu acesso aos 5 Movimentos-Base está liberado";
 }
 
 export function accessEmailText(m: Omit<AccessEmail, "to">): string {
@@ -22,12 +22,12 @@ export function accessEmailText(m: Omit<AccessEmail, "to">): string {
   return [
     name ? `Olá, ${name}!` : "Olá!",
     "",
-    `Seu pagamento foi confirmado e o ${m.planName} do Desafio Quality Yoga já está liberado.`,
+    `Seu pagamento foi confirmado e o ${m.planName} dos 5 Movimentos-Base já está liberado.`,
     "",
     "Acesse aqui:",
     m.accessUrl,
     "",
-    "Guarde este e-mail: o link abre o desafio sempre que você quiser.",
+    "Guarde este e-mail: o link abre os movimentos sempre que você quiser.",
     "",
     `Garantia de ${GUARANTEE_DAYS} dias: se não for para você, é só responder este e-mail e devolvemos o valor.`,
     "",
