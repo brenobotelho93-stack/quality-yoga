@@ -84,16 +84,14 @@ export default function Landing() {
 
         <section className="lp-secao" id="por-dentro" aria-labelledby="aula-titulo">
           <div className="lp-caixa lp-aula">
-            <input className="lp-radio" type="radio" name="versao" id="v-tapete" defaultChecked />
-            <input className="lp-radio" type="radio" name="versao" id="v-cadeira" />
             <div className="lp-aula-cabeca">
               <div>
                 <h2 id="aula-titulo">Experimente a aula do Dia 1</h2>
                 <p>Escolha como prefere fazer hoje. No e-⁠book, as duas versões ficam lado a lado.</p>
               </div>
               <div className="lp-seletor">
-                <label htmlFor="v-tapete">No tapete</label>
-                <label htmlFor="v-cadeira">Na cadeira</label>
+                <label><input className="lp-radio" type="radio" name="versao" id="v-tapete" defaultChecked />No tapete</label>
+                <label><input className="lp-radio" type="radio" name="versao" id="v-cadeira" />Na cadeira</label>
               </div>
             </div>
             <div className="lp-faixa" role="img" aria-label="Divisão dos 10 minutos: 1 para respirar, 2, 3 e 3 para os movimentos e 1 para relaxar">
