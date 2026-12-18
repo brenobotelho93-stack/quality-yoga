@@ -1,6 +1,6 @@
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:#FFF8F0;overflow-x:clip}
 a:hover{filter:brightness(1.06)}
 a:focus-visible,summary:focus-visible{outline:3px solid #F2B33D;outline-offset:3px}
@@ -10,4 +10,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid #F2B33D;outline-offset:3
 .pm{flex-shrink:0;width:36px;height:36px;border-radius:999px;background:#FBE3D6;color:#7B2150;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:24px}
 .pm::before{content:"+"}.faq[open] .pm::before{content:"−"}
 @media (max-width:600px){.faq summary{font-size:18px;padding:20px}}
+.qy-top{position:sticky;top:0;z-index:50}
+@media (max-width:600px){.qy-top{padding:10px 16px!important}.qy-top>div{flex-wrap:nowrap!important}.qy-top svg{width:36px!important;height:36px!important}.qy-top p{font-size:20px!important}.qy-top a{padding:0 16px!important;font-size:15px!important;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

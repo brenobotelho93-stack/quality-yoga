@@ -5,7 +5,7 @@ import MetaPixel from "@/components/MetaPixel";
 
 export const metadata: Metadata = {
   title: "Desafio Quality Yoga",
-  description: "Desafio de 21 dias de yoga em casa para mulheres de 40+, com aulas de 10 minutos e versão na cadeira.",
+  description: "E-book ilustrado com 21 dias de yoga em casa para mulheres de 40+: aulas de 10 minutos, no tapete ou na cadeira.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#FFF8F0" };

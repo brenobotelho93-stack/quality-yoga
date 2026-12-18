@@ -3,7 +3,7 @@
 export type PlanId = "essencial" | "completo";
 
 export const PLANS: Record<PlanId, { id: PlanId; name: string; item: string; priceCents: number; accessEnv: string }> = {
-  essencial: { id: "essencial", name: "Plano Essencial", item: "quality-yoga-essencial", priceCents: 2790, accessEnv: "YOGA_ACCESS_URL_ESSENCIAL" },
+  essencial: { id: "essencial", name: "E-book de 21 dias", item: "quality-yoga-essencial", priceCents: 2790, accessEnv: "YOGA_ACCESS_URL_ESSENCIAL" },
   completo: { id: "completo", name: "Plano Completo", item: "quality-yoga-completo", priceCents: 4790, accessEnv: "YOGA_ACCESS_URL_COMPLETO" },
 };
 
