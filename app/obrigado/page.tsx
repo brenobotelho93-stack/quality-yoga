@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import ObrigadoPoll from "@/components/ObrigadoPoll";
+import PurchasePixel from "@/components/PurchasePixel";
 import { isPlanId, PLANS } from "@/config/plans";
 import { verifyAccessToken } from "@/lib/server/access-token";
 import { contentUrlOf } from "@/lib/server/fulfillment";
@@ -47,6 +48,7 @@ export default async function Obrigado({ searchParams }: Props) {
           </>
         ) : (
           <>
+            <PurchasePixel orderId={order.id} value={order.total_cents / 100} plan={order.plan ?? null} />
             <h1 className="qy-title">Pagamento confirmado{firstName ? `, ${firstName}` : ""}!</h1>
             <p style={{ fontSize: 18, lineHeight: "27px" }}>
               Seu {plan?.name ?? "acesso"} está liberado. Também enviamos o link para <strong>{order.customer.email}</strong>.
