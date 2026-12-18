@@ -124,6 +124,7 @@ h2+.lp-semana{margin-top:44px}
 .lp-semana ol{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .lp-semana li{padding:10px 2px 8px}
 .lp-semana li:last-child{grid-column:span 2}
+.lp-semana li span{font-size:clamp(12px,3.7vw,15px)}
 .lp-situacoes,.lp-duvidas,.lp-oferta .lp-caixa{grid-template-columns:minmax(0,1fr)}
 .lp-capa{justify-self:center;width:min(62vw,260px)}
 }
