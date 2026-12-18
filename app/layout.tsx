@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./landing.css";
 import "./checkout.css";
+import Clarity from "@/components/Clarity";
 import MetaPixel from "@/components/MetaPixel";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <MetaPixel />
+        <Clarity />
       </body>
     </html>
   );

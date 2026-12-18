@@ -39,7 +39,7 @@ export default async function Obrigado({ searchParams }: Props) {
   const url = order.status === "paid" ? contentUrlOf(order) : null;
 
   return (
-    <main style={{ minHeight: "100dvh", background: "#FFF8F0", fontFamily: "'Nunito Sans', system-ui, sans-serif", color: "#3A1830" }}>
+    <main data-clarity-mask="true" style={{ minHeight: "100dvh", background: "#FFF8F0", fontFamily: "'Nunito Sans', system-ui, sans-serif", color: "#3A1830" }}>
       <div style={{ maxWidth: 520, margin: "0 auto", padding: "48px 22px" }}>
         <p className="qy-kicker">Os 5 Movimentos-Base</p>
         {order.status === "pending" ? (

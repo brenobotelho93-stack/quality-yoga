@@ -233,7 +233,7 @@ export default function Checkout({ plan, onClose }: { plan: PlanId; onClose: () 
   const brand = cardBrand(number);
 
   return (
-    <div className="qy-overlay" role="dialog" aria-modal="true" aria-label={`Pagamento do ${p.name}`}>
+    <div className="qy-overlay" data-clarity-mask="true" role="dialog" aria-modal="true" aria-label={`Pagamento do ${p.name}`}>
       <div className="qy-sheet">
         <button className="qy-close" type="button" onClick={() => closeRef.current()} aria-label="Fechar">
           ×
